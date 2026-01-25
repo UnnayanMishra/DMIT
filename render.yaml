@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: DMIT
+    name: RishiDMIT
     env: python
     region: oregon
     plan: free
