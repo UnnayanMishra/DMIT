@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: braintech-dmit
+    name: DMIT
     env: python
     region: oregon
     plan: free
