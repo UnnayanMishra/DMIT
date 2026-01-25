@@ -1,4 +1,4 @@
-# DMIT & MindTech Consulting Website
+# The Brain Tech Institute Consulting Website
 
 A professional business website for DMIT (Dermatoglyphics Multiple Intelligence Test) & MindTech consulting services, built with React + TypeScript frontend and FastAPI backend.
 

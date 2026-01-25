@@ -1,2 +1,2 @@
-# DMIT & MindTech Consulting Backend
+# The Brain Tech Institute Consulting Backend
 

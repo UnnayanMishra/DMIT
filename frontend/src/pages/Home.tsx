@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import ceoPhoto from '../assets/ceo-photo.png';
 
 const Home = () => {
   return (
@@ -73,6 +74,65 @@ const Home = () => {
               <p className="text-gray-600">
                 Receive tailored recommendations for career paths, educational choices, and personal development strategies.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CEO Section */}
+      <section className="py-16 md:py-24 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
+            Meet Our Founder & CEO
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+            {/* CEO Image */}
+            <div className="flex justify-center md:justify-end animate-fade-in">
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-lg transform rotate-3 opacity-20"></div>
+                <img
+                  src={ceoPhoto}
+                  alt="CEO - Founder of The Brain Tech Institute Consulting"
+                  className="relative rounded-lg shadow-2xl max-w-sm w-full object-cover"
+                />
+              </div>
+            </div>
+
+            {/* CEO Information */}
+            <div className="animate-slide-up">
+              <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                Mr. Rishi Kumar Mishra
+              </h3>
+              <p className="text-lg text-primary font-semibold mb-4">
+                Founder & Chief Executive Officer
+              </p>
+              <div className="space-y-4 text-gray-700 leading-relaxed">
+                <p>
+                  With over 23 years of experience in cognitive assessment and educational psychology,
+                  Mr. Rishi Kumar Mishra has dedicated their career to helping individuals discover and maximize
+                  their unique potential through scientific DMIT analysis.
+                </p>
+                <p>
+                  A passionate advocate for personalized learning and development, Mr. Rishi Kumar Mishra founded
+                  The Brain Tech Institute Consulting to provide evidence-based guidance that empowers students,
+                  professionals, and organizations to make informed decisions about education and career paths.
+                </p>
+                <p>
+                  Under their leadership, our organization has helped thousands of individuals unlock their
+                  cognitive strengths and achieve their personal and professional goals.
+                </p>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <span className="inline-block bg-primary text-white px-4 py-2 rounded-full text-sm font-semibold">
+                  Cognitive Assessment Expert
+                </span>
+                <span className="inline-block bg-secondary text-white px-4 py-2 rounded-full text-sm font-semibold">
+                  Educational Psychologist
+                </span>
+                <span className="inline-block bg-accent text-white px-4 py-2 rounded-full text-sm font-semibold">
+                  Career Counselor
+                </span>
+              </div>
             </div>
           </div>
         </div>

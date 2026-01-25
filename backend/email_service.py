@@ -49,7 +49,7 @@ Message:
 {enquiry_data.get('message', 'N/A')}
 
 ---
-This enquiry was submitted through the DMIT & MindTech Consulting website.
+This enquiry was submitted through the The Brain Tech Institute Consulting website.
 """
     return email_body
 

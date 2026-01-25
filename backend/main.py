@@ -1,7 +1,10 @@
 import os
 import logging
-from fastapi import FastAPI, HTTPException
+from pathlib import Path
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 from models import EnquiryRequest, EnquiryResponse
 from email_service import send_enquiry_email
@@ -15,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 # Initialize FastAPI app
 app = FastAPI(
-    title="DMIT & MindTech Consulting API",
+    title="The Brain Tech Institute Consulting API",
     description="API for DMIT and MindTech consulting website",
     version="1.0.0"
 )
@@ -33,15 +36,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-@app.get("/")
-async def root():
-    """Health check endpoint."""
-    return {
-        "message": "DMIT & MindTech Consulting API",
-        "status": "running"
-    }
 
 
 @app.get("/api/health")
@@ -87,6 +81,58 @@ async def submit_enquiry(enquiry: EnquiryRequest):
             status_code=500,
             detail=f"Failed to submit enquiry: {str(e)}"
         )
+
+
+# Serve frontend static files (if dist folder exists)
+frontend_dist_path = Path(__file__).parent.parent / "frontend" / "dist"
+
+if frontend_dist_path.exists():
+    # Mount static files (JS, CSS, images, etc.)
+    app.mount("/assets", StaticFiles(directory=str(frontend_dist_path / "assets")), name="static")
+
+    # Serve vite.svg and other root-level static files
+    @app.get("/vite.svg")
+    async def serve_vite_svg():
+        svg_path = frontend_dist_path / "vite.svg"
+        if svg_path.exists():
+            return FileResponse(svg_path)
+        return JSONResponse({"error": "Not found"}, status_code=404)
+
+    # SPA catch-all route: serve index.html for all non-API routes
+    @app.get("/{full_path:path}")
+    async def serve_spa(request: Request, full_path: str):
+        """
+        Serve the React SPA index.html for all non-API routes.
+        This enables client-side routing.
+        """
+        # Don't serve index.html for API routes
+        if full_path.startswith("api/"):
+            return JSONResponse({"error": "Not found"}, status_code=404)
+
+        # Don't serve index.html for static assets
+        if full_path.startswith("assets/"):
+            return JSONResponse({"error": "Not found"}, status_code=404)
+
+        # Serve index.html for all other routes (SPA routing)
+        index_path = frontend_dist_path / "index.html"
+        if index_path.exists():
+            return FileResponse(index_path)
+
+        return JSONResponse({"error": "Frontend not built"}, status_code=404)
+
+    logger.info(f"Frontend static files mounted from {frontend_dist_path}")
+else:
+    logger.warning(f"Frontend dist folder not found at {frontend_dist_path}. Static file serving disabled.")
+
+    # Fallback root endpoint if frontend not built
+    @app.get("/")
+    async def root():
+        """Root endpoint - API info when frontend not built."""
+        return {
+            "message": "The Brain Tech Institute Consulting API",
+            "status": "running",
+            "docs": "/docs"
+        }
 
 
 if __name__ == "__main__":
