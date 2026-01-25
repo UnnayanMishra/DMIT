@@ -7,7 +7,7 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api': {
-        target: 'https://braintech-dmit.onrender.com',
+        target: 'https://rishidmit.onrender.com',
         changeOrigin: true,
       },
     },

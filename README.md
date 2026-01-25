@@ -78,11 +78,11 @@ SMTP_RECEIVER=your_email@gmail.com
 uvicorn main:app --reload --port 8000
 ```
 
-The API will be available at `https://braintech-dmit.onrender.com`
+The API will be available at `https://rishidmit.onrender.com`
 
 You can also access the interactive API documentation at:
-- Swagger UI: `https://braintech-dmit.onrender.com/docs`
-- ReDoc: `https://braintech-dmit.onrender.com/redoc`
+- Swagger UI: `https://rishidmit.onrender.com/docs`
+- ReDoc: `https://rishidmit.onrender.com/redoc`
 
 ### 3. Frontend Setup
 
