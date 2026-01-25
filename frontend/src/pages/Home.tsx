@@ -92,7 +92,7 @@ const Home = () => {
                 <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-lg transform rotate-3 opacity-20"></div>
                 <img
                   src={ceoPhoto}
-                  alt="CEO - Founder of The Brain Tech Institute Consulting"
+                  alt="CEO - Founder of The Brain Tech Pvt. Ltd. Consulting"
                   className="relative rounded-lg shadow-2xl max-w-sm w-full object-cover"
                 />
               </div>
@@ -114,7 +114,7 @@ const Home = () => {
                 </p>
                 <p>
                   A passionate advocate for personalized learning and development, Mr. Rishi Kumar Mishra founded
-                  The Brain Tech Institute Consulting to provide evidence-based guidance that empowers students,
+                  The Brain Tech Pvt. Ltd. Consulting to provide evidence-based guidance that empowers students,
                   professionals, and organizations to make informed decisions about education and career paths.
                 </p>
                 <p>

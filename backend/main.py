@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 # Initialize FastAPI app
 app = FastAPI(
-    title="The Brain Tech Institute Consulting API",
+    title="The Brain Tech Pvt. Ltd. Consulting API",
     description="API for DMIT and MindTech consulting website",
     version="1.0.0"
 )
@@ -129,7 +129,7 @@ else:
     async def root():
         """Root endpoint - API info when frontend not built."""
         return {
-            "message": "The Brain Tech Institute Consulting API",
+            "message": "The Brain Tech Pvt. Ltd. Consulting API",
             "status": "running",
             "docs": "/docs"
         }

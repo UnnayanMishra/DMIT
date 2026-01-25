@@ -1,2 +1,2 @@
-# The Brain Tech Institute Consulting Backend
+# The Brain Tech Pvt. Ltd. Consulting Backend
 

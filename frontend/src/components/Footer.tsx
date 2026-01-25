@@ -4,7 +4,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h3 className="text-white text-lg font-semibold mb-4">The Brain Tech Institute</h3>
+            <h3 className="text-white text-lg font-semibold mb-4">The Brain Tech Pvt. Ltd.</h3>
             <p className="text-sm">
               Empowering individuals to discover their inborn intelligence and unlock their learning potential through scientific assessment and personalized guidance.
             </p>
@@ -49,7 +49,7 @@ const Footer = () => {
         </div>
         
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
-          <p>&copy; {new Date().getFullYear()} The Brain Tech Institute Consulting. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} The Brain Tech Pvt. Ltd. Consulting. All rights reserved.</p>
         </div>
       </div>
     </footer>
