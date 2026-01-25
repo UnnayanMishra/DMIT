@@ -11,13 +11,9 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.11"
-      - key: SMTP_HOST
-        sync: false
-      - key: SMTP_PORT
-        sync: false
-      - key: SMTP_USER
+      - key: SMTP_EMAIL
         sync: false
       - key: SMTP_PASSWORD
         sync: false
-      - key: ADMIN_EMAIL
+      - key: SMTP_RECEIVER
         sync: false
