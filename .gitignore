@@ -1,7 +1,10 @@
 # Environment variables
 .env
+.env.local
+.env.*.local
 backend/.env
 frontend/.env
+*.env
 
 # Python
 __pycache__/
@@ -12,6 +15,8 @@ __pycache__/
 env/
 venv/
 ENV/
+env.bak/
+venv.bak/
 build/
 develop-eggs/
 dist/
@@ -27,6 +32,28 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Python Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.cover
+.hypothesis/
+.tox/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Logs
+*.log
+logs/
+*.log.*
 
 # Node
 node_modules/
@@ -37,11 +64,16 @@ yarn-error.log*
 .npm
 .eslintcache
 .node_repl_history
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
 
 # React / Vite
 frontend/dist/
+frontend/build/
 frontend/.vite/
 frontend/.DS_Store
+*.tsbuildinfo
 
 # IDE
 .vscode/
@@ -49,8 +81,23 @@ frontend/.DS_Store
 *.swp
 *.swo
 *~
+.project
+.classpath
+.settings/
 
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Upload/Media files (if not needed in git)
+uploads/
+media/
+static/uploads/
 
